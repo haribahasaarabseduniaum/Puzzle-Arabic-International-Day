@@ -10,15 +10,117 @@ html, body {
 }
 
 body {
-    background: black;
+    font-family: Georgia, serif;
+    background: #f6edda;
+}
+
+/* BACKGROUND ARABIC THEME */
+
+#game-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, #fffdf4 0%, transparent 65%),
+        linear-gradient(135deg, #f8efdc, #f2e3c8);
+    z-index: 0;
+}
+
+#game-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.16;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 28px,
+            #b58b43 29px 30px,
+            transparent 31px 56px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 28px,
+            #b58b43 29px 30px,
+            transparent 31px 56px
+        );
+    pointer-events: none;
+}
+
+#game-background::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid rgba(173, 132, 57, 0.5);
+    border-radius: 22px;
+    pointer-events: none;
+}
+
+/* ARABIC DECORATION */
+
+.arabesque {
+    position: absolute;
+    color: #bd984c;
+    opacity: 0.3;
+    font-size: clamp(100px, 18vw, 250px);
+    pointer-events: none;
+}
+
+.arabesque-left {
+    left: -55px;
+    top: 15%;
+}
+
+.arabesque-right {
+    right: -55px;
+    bottom: 10%;
+}
+
+/* HEADER */
+
+.game-header {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    z-index: 3;
+    color: #145b3d;
+    pointer-events: none;
+}
+
+.game-header span {
+    display: block;
+    color: #a47a2d;
+    font-size: clamp(12px, 1.5vw, 19px);
+    margin-bottom: 5px;
+}
+
+.game-header h1 {
     font-family: Arial, sans-serif;
+    font-size: clamp(12px, 1.5vw, 19px);
+    letter-spacing: 2px;
+    margin: 0;
 }
 
-h1, h2 {
-    display: none;
+.game-header p {
+    color: #a47a2d;
+    margin: 5px 0;
+    font-size: 14px;
+}
+/* GAME LAYOUT */
+
+#game-layout {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
 }
 
-/* PUZZLE FULL SCREEN */
+/* CENTRAL PUZZLE BOARD */
 
 #puzzle {
     position: fixed;
@@ -34,42 +136,146 @@ h1, h2 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
+    gap: 0;
 
-    gap: 3px;
-    padding: 3px;
-    background: black;
-    overflow: hidden;
-    z-index: 1;
+    background: #fffaf0;
+    border: 4px solid #bd984c;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(65, 49, 20, 0.2);
+
+    overflow: visible;
+    z-index: 3;
 }
 
-.piece {
-    width: 100%;
-    height: 100%;
+/* LEFT AND RIGHT PUZZLE TRAYS */
+
+#left-pieces,
+#right-pieces {
+    position: fixed;
+    top: 0;
+    width: 50vh;
+    height: 100dvh;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: repeat(2, 25vh);
+    grid-template-rows: repeat(3, 33.333vh);
+    justify-content: center;
+    align-content: center;
+
+    z-index: 4;
+}
+
+#left-pieces {
+    left: 0;
+}
+
+#right-pieces {
+    right: 0;
+    padding-top: 17vh;
+    grid-template-rows: repeat(2, 33.333vh);
+}
+
+/* INSTRUCTION BOX */
+
+#right-pieces::before {
+    content: "ARAHAN PERMAINAN\A\A Letakkan kepingan puzzle mengikut bentuk dan susunan yang betul.";
+    white-space: pre-line;
+
+    position: absolute;
+    top: 2vh;
+    right: 2vw;
+    width: 19vw;
+    box-sizing: border-box;
+
+    padding: 16px;
+    background: rgba(255, 250, 238, 0.95);
+    border: 2px solid #bd984c;
+    border-radius: 16px;
+
+    color: #145b3d;
+    font-family: Arial, sans-serif;
+    font-size: clamp(12px, 1.1vw, 17px);
+    line-height: 1.6;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* PIECE SIZE - SAMA DENGAN PETAK PAPAN */
+
+.loose-piece {
+    width: 25vh;
+    height: 33.333vh;
     min-width: 0;
     min-height: 0;
+    filter: drop-shadow(2px 3px 3px rgba(50, 35, 15, 0.25));
+}
 
-    background-repeat: no-repeat;
+/* LOOSE PUZZLE PIECES */
+
+.piece {
+    position: relative;
     cursor: grab;
-    border: 1px solid #f5c76b;
+    touch-action: none;
+    overflow: visible;
 }
 
-.piece:hover {
-    filter: brightness(1.1);
+.loose-piece {
+    width: 95%;
+    height: 95%;
+    min-width: 0;
+    min-height: 0;
+    filter: drop-shadow(2px 3px 3px rgba(50, 35, 15, 0.25));
 }
 
-/* POSTER BERCANTUM */
-
-#puzzle.completed {
-    gap: 0;
-    padding: 0;
+.piece svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
 }
 
-#puzzle.completed .piece {
-    border: none;
+.loose-piece:active {
+    cursor: grabbing;
+}
+
+/* EMPTY JIGSAW SLOTS */
+
+.slot {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+    background: rgba(255, 250, 240, 0.35);
+}
+
+.guide-shape {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+/* PLACED PIECES */
+
+.placed-piece {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: default;
+    z-index: 2;
+}
+
+#puzzle.completed .slot {
+    background: transparent;
+}
+
+#puzzle.completed .placed-piece {
     pointer-events: none;
 }
 
-/* VIDEO FULL SCREEN */
+/* VIDEO - KEKALKAN */
 
 #video-container {
     position: fixed;
