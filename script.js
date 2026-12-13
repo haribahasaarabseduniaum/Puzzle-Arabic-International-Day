@@ -239,10 +239,14 @@ function endDrag() {
 
         checkPuzzle();
     } else {
-        leftTray.appendChild(piece);
-        piece.className = "piece loose-piece";
-        piece.removeAttribute("style");
-    }
+    const originalTray = Number(piece.dataset.number) < 5
+        ? leftTray
+        : rightTray;
+
+    originalTray.appendChild(piece);
+    piece.className = "piece loose-piece";
+    piece.removeAttribute("style");
+}
 
     draggedPiece = null;
 }
