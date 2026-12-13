@@ -277,3 +277,14 @@ function checkPuzzle() {
 }
 
 createPuzzle();
+async function toggleFullscreen() {
+    try {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (error) {
+        console.log("Fullscreen tidak tersedia:", error);
+    }
+}
